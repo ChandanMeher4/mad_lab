@@ -1,0 +1,36 @@
+package com.example.counter;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    int count = 0;
+    Handler handler = new Handler(Looper.getMainLooper());
+    TextView tv;
+
+    Runnable task = new Runnable() {
+        @Override
+        public void run() {
+            tv.setText(String.valueOf(++count));
+            handler.postDelayed(this, 1000);  // repeat every second
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tv = findViewById(R.id.counter);
+
+        findViewById(R.id.btn_start).setOnClickListener(v -> {
+            handler.removeCallbacks(task);  // prevents double counting
+            count = 0;
+            task.run();
+        });
+
+        findViewById(R.id.btn_stop).setOnClickListener(v -> handler.removeCallbacks(task));
+    }
+}

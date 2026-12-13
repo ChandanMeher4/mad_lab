@@ -1,0 +1,47 @@
+package com.example.calculator;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    EditText et;
+    double first;
+    String op = "";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        et = findViewById(R.id.et);
+    }
+
+    public void tap(View v) {
+        String key = ((Button) v).getText().toString();
+        try {
+            if (key.equals("C")) {
+                et.setText("");
+                op = "";
+            } else if ("+-*/".contains(key)) {
+                first = Double.parseDouble(et.getText().toString());
+                op = key;
+                et.setText("");
+            } else if (key.equals("=")) {
+                if (op.isEmpty()) return;
+                double second = Double.parseDouble(et.getText().toString());
+                double result = op.equals("+") ? first + second
+                              : op.equals("-") ? first - second
+                              : op.equals("*") ? first * second
+                              : first / second;
+                et.setText(String.valueOf(result));
+                op = "";
+            } else {
+                et.append(key);
+            }
+        } catch (NumberFormatException e) {
+            et.setText("");
+        }
+    }
+}
